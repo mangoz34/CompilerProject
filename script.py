@@ -1,9 +1,11 @@
-import main
+"""Run all Mini-LISP regression tests from a checkout."""
 
-for i in range(1, 8):
-    for j in range(1, 3):
-        path = f'./data/0{i}_{j}_hidden.lsp'
-        print(f"-----testcase {i}_{j}-----")
-        with open(path, "r") as fp:
-            content = fp.read()
-            ast = main.parser.parse(content)
+import unittest
+from pathlib import Path
+
+if __name__ == "__main__":
+    tests = unittest.defaultTestLoader.discover(
+        str(Path(__file__).resolve().parent / "tests")
+    )
+    result = unittest.TextTestRunner(verbosity=2).run(tests)
+    raise SystemExit(0 if result.wasSuccessful() else 1)
