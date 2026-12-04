@@ -1,0 +1,25 @@
+name: Mini-LISP checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install ruff==0.17.6
+      - run: ruff check mini_lisp main.py script.py tests
+      - run: ruff format --check mini_lisp main.py script.py tests
+      - run: python -m unittest discover -s tests -v
