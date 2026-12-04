@@ -60,4 +60,4 @@ ruff format --check mini_lisp main.py script.py tests
 python -m unittest discover -s tests -v
 ```
 
-`python script.py` also runs the regression suite. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit conventions.
+`python script.py` also runs the regression suite.
